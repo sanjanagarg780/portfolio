@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio '25 – Sanjana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#b8977a;      /* tan / name colour */
+    --ink:#111;
+    --muted:#666;
+    --c1:#4f6fd1; --c2:#d9d2c0; --c3:#a9bf6e; --c4:#e5535a; --c5:#8da3ea; /* project column colours */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:70px 0 20px;text-align:center}
+  .hero-title{position:relative;display:inline-block;line-height:1;font-weight:800;font-size:clamp(70px,13vw,150px);letter-spacing:-2px}
+  .hero-title span{display:inline-block;transform:translateY(var(--y,0)) rotate(var(--r,0deg)) scale(var(--s,1));transition:transform .3s}
+  .hero-title span:hover{transform:translateY(var(--y,0)) rotate(0deg) scale(1.15)}
+  .hero-title .yr{font-size:.28em;color:var(--accent);vertical-align:top;position:relative;top:-.2em;margin-left:6px}
+  .hero-photo{position:absolute;left:50%;bottom:-10px;width:clamp(150px,22vw,250px);aspect-ratio:3/4;transform:translateX(-12%);z-index:2;
+    border-radius:120px 120px 20px 20px;overflow:hidden;background:#f0ebe4;box-shadow:0 20px 40px rgba(0,0,0,.12)}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-name{position:absolute;left:4%;bottom:10px;font-size:11px;font-weight:600;letter-spacing:2px;color:var(--accent);text-transform:uppercase}
+  .hero-spacer{height:clamp(120px,20vw,230px)}
+
+  /* ---------- ABOUT ---------- */
+  .about{position:relative;padding:60px 0 80px}
+  .about-grid{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:start}
+  .badge-wrap{position:relative;height:420px}
+  .lanyard{position:absolute;top:-70px;left:70px;width:34px;height:190px;background:linear-gradient(90deg,#e9e9e9,#cfcfcf);
+    transform:rotate(-18deg);transform-origin:bottom center;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .badge{position:absolute;top:100px;left:20px;width:200px;padding:14px;background:rgba(255,255,255,.7);backdrop-filter:blur(3px);
+    border:1.5px solid #ddd;border-radius:14px;transform:rotate(-5deg);box-shadow:0 18px 30px rgba(0,0,0,.15);transition:transform .4s}
+  .badge:hover{transform:rotate(0deg) translateY(-4px)}
+  .badge::before{content:"";position:absolute;top:-8px;left:50%;width:46px;height:12px;margin-left:-23px;background:#d5d5d5;border-radius:6px}
+  .badge img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;background:#eee}
+  .about h2{font-size:22px;font-weight:700}
+  .about h2 em{font-style:normal;color:var(--accent)}
+  .about .bio{font-size:12px;line-height:1.8;color:var(--muted);margin:12px 0 28px;max-width:640px}
+  .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+  .col{padding:0 18px;border-left:1px solid #e3e3e3}
+  .col:first-child{padding-left:0;border-left:0}
+  .col h3{font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:14px;text-transform:uppercase}
+  .item{margin-bottom:14px}
+  .item b{display:block;font-size:11px;font-weight:600}
+  .item small{display:block;font-size:9.5px;color:var(--muted);line-height:1.5}
+  .contact li{list-style:none;display:flex;align-items:center;gap:8px;font-size:9.5px;margin-bottom:10px;word-break:break-all}
+  .ico{flex:none;width:20px;height:20px;border-radius:4px;display:grid;place-items:center;font-size:9px;font-weight:700;color:#fff;background:#222}
+  .soft{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .soft .ico{width:22px;height:22px;border-radius:5px}
+
+  .chip{font-size:9.5px;font-weight:600;padding:5px 9px;border-radius:20px;background:#f3ece4;color:#7a5c43}
+
+  /* ---------- CONTENT ---------- */
+  .content{padding:30px 0 90px}
+  .content-head{position:relative;height:clamp(110px,16vw,170px);margin-bottom:10px;text-align:center}
+  .content-head h2{font-size:clamp(70px,14vw,160px);font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px #dcdcdc;letter-spacing:2px}
+  .content-head .n{position:absolute;font-weight:600;font-size:clamp(14px,2.4vw,24px);color:#dcc8b4}
+  .n1{left:12%;top:58%}.n2{left:23%;top:80%}.n3{left:38%;top:22%}.n4{left:52%;top:76%}.n5{left:68%;top:30%}
+  .projects{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+  .proj{display:flex;flex-direction:column}
+  .panel{position:relative;height:420px;overflow:hidden;display:flex;align-items:flex-end;transition:filter .3s}
+  .proj:hover .panel{filter:brightness(1.05)}
+  .panel .num{position:relative;z-index:2;font-size:110px;font-weight:700;color:#fff;line-height:.8;margin:0 0 -6px 14px}
+  .mock{position:absolute;left:50%;top:50px;width:60%;aspect-ratio:9/18;transform:translateX(-50%) rotate(var(--mr,-6deg));
+    background:#fff;border-radius:16px;box-shadow:0 14px 30px rgba(0,0,0,.25);padding:8px;transition:transform .4s}
+  .mock::after{content:"";position:absolute;inset:8px;border-radius:10px;background:repeating-linear-gradient(#f0f0f0 0 14px,#fff 14px 22px)}
+  .mock.b{left:20%;top:120px;width:48%;--mr:8deg;opacity:.95}
+  .proj:hover .mock{transform:translateX(-50%) rotate(0deg) translateY(-8px)}
+  .panel img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+  .proj h4{font-size:10px;font-weight:700;margin-top:8px;letter-spacing:.5px}
+  .proj p{font-size:9px;color:var(--muted);line-height:1.5;margin-top:2px;padding-right:8px}
+  .proj:nth-child(1) .panel{background:var(--c1)}
+  .proj:nth-child(2) .panel{background:var(--c2)}
+  .proj:nth-child(3) .panel{background:var(--c3)}
+  .proj:nth-child(4) .panel{background:var(--c4)}
+  .proj:nth-child(5) .panel{background:var(--c5)}
+
+  footer{text-align:center;font-size:11px;color:var(--muted);padding:30px 0 50px;border-top:1px solid #eee}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+  .reveal.show{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .about-grid{grid-template-columns:1fr}
+    .badge-wrap{height:380px;max-width:260px;margin:0 auto}
+    .cols{grid-template-columns:1fr;gap:26px}
+    .col{border-left:0;padding:0}
+    .projects{grid-template-columns:repeat(2,1fr);gap:18px 0}
+    .panel{height:320px}
+    .proj:last-child{grid-column:span 2}
+    .hero-name{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero wrap">
+  <h1 class="hero-title" aria-label="Portfolio 2025">
+    <span style="--r:-6deg;--y:12px">P</span><span style="--r:8deg;--s:.9;--y:22px">o</span><span style="--r:-10deg;--y:-6px">r</span><span style="--r:6deg;--s:1.3;--y:-34px">t</span><span style="--r:-4deg;--y:18px"> </span><span style="--r:10deg;--y:-2px">f</span><span style="--r:-8deg;--s:.95;--y:14px">o</span><span style="--r:5deg;--y:4px">l</span><span style="--r:-5deg;--s:.9;--y:20px">i</span><span style="--r:8deg;--y:14px">o</span><span class="yr">'25</span>
+  </h1>
+  <div class="hero-photo">
+    <!-- ✏️ apni cut-out / illustration photo yahan lagao: src="images/me.png" -->
+    <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%23f0ebe4'/%3E%3Ccircle cx='150' cy='150' r='62' fill='%23d8c7b5'/%3E%3Cpath d='M30 400c0-90 55-130 120-130s120 40 120 130z' fill='%23d8c7b5'/%3E%3C/svg%3E" alt="Your photo">
+  </div>
+  <div class="hero-name">Sanjana</div>
+  <div class="hero-spacer"></div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section class="about wrap reveal" id="about">
+  <div class="about-grid">
+    <div class="badge-wrap">
+      <div class="lanyard"></div>
+      <div class="badge">
+        <!-- ✏️ ID card wali photo -->
+        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%23e9e2d8'/%3E%3Ccircle cx='150' cy='150' r='62' fill='%23c9b6a1'/%3E%3Cpath d='M30 400c0-90 55-130 120-130s120 40 120 130z' fill='%23c9b6a1'/%3E%3C/svg%3E" alt="Profile photo">
+      </div>
+    </div>
+
+    <div>
+      <h2>Hi, I'm <em>Sanjana</em></h2>
+      <p class="bio">
+        I'm a digital marketing learner from Kurukshetra. I'm learning SEO, social media marketing, paid ads and email
+        marketing at Digimaniac, Kurukshetra, and I enjoy turning ideas into campaigns that get real attention and results.
+      </p>
+
+      <div class="cols">
+        <div class="col">
+          <h3>Experience</h3>
+          <div class="item"><b>Digital Marketing Course</b><small>Digimaniac, Kurukshetra · 2025 – Present</small></div>
+          <div class="item"><b>Practice Projects</b><small>SEO, social media, ads &amp; email campaigns</small></div>
+          <div class="item"><b>Internship / Freelance</b><small>Add here when you have it</small></div>
+        </div>
+
+        <div class="col">
+          <h3>What I'm Learning</h3>
+          <div class="item"><b>SEO</b><small>Keywords, on-page &amp; off-page optimisation</small></div>
+          <div class="item"><b>Social Media Marketing</b><small>Content, reels, page growth</small></div>
+          <div class="item"><b>Paid Ads</b><small>Meta &amp; Google ad campaigns</small></div>
+          <div class="item"><b>Email Marketing</b><small>Campaigns, newsletters, automation</small></div>
+        </div>
+
+        <div class="col contact">
+          <h3>Contact</h3>
+          <ul>
+            <li><span class="ico" style="background:#0a66c2">in</span><a href="https://linkedin.com/in/yourname">linkedin.com/in/yourname</a></li>
+            <li><span class="ico" style="background:#ea4335">M</span><a href="mailto:sanjanagarg780@gmail.com">sanjanagarg780@gmail.com</a></li>
+          </ul>
+          <h3 style="margin-top:22px">Skills</h3>
+          <div class="soft">
+            <span class="chip">SEO</span>
+            <span class="chip">Social Media</span>
+            <span class="chip">Meta Ads</span>
+            <span class="chip">Google Ads</span>
+            <span class="chip">Email Marketing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTENT / PROJECTS ============ -->
+<section class="content wrap reveal" id="work">
+  <div class="content-head">
+    <h2>CONTENT</h2>
+    <span class="n n1">01</span><span class="n n2">02</span><span class="n n3">03</span><span class="n n4">04</span><span class="n n5">05</span>
+  </div>
+
+  <div class="projects">
+    <a class="proj" href="#" title="Project 1">
+      <div class="panel"><div class="mock"></div><div class="mock b"></div><div class="num">1</div></div>
+      <h4>SEO PROJECT</h4><p>Keyword research &amp; on-page SEO for a sample website or blog.</p>
+    </a>
+    <a class="proj" href="#" title="Project 2">
+      <div class="panel"><div class="mock"></div><div class="num">2</div></div>
+      <h4>SOCIAL MEDIA</h4><p>Content calendar, posts &amp; reels for a brand or local business.</p>
+    </a>
+    <a class="proj" href="#" title="Project 3">
+      <div class="panel"><div class="mock" style="--mr:6deg"></div><div class="num">3</div></div>
+      <h4>ADS CAMPAIGN</h4><p>Meta / Google ad campaign set-up with audience and budget plan.</p>
+    </a>
+    <a class="proj" href="#" title="Project 4">
+      <div class="panel"><div class="mock"></div><div class="mock b"></div><div class="num">4</div></div>
+      <h4>EMAIL MARKETING</h4><p>Welcome series or newsletter campaign with copy and design.</p>
+    </a>
+    <a class="proj" href="#" title="Project 5">
+      <div class="panel"><div class="mock" style="--mr:-3deg"></div><div class="num">5</div></div>
+      <h4>CONTENT / BLOG</h4><p>Blog article or case study with results and learnings.</p>
+    </a>
+    <!-- ✏️ Panel ke andar real screenshot lagane ke liye mock div hata ke ye daalo:
+         <img class="shot" src="images/project1.png" alt="Project 1"> -->
+  </div>
+</section>
+
+<footer>© 2025 Sanjana · Designed &amp; built with ♥</footer>
+
+<script>
+  // scroll reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
